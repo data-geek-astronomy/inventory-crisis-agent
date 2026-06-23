@@ -1,7 +1,7 @@
 ---
 title: E-Commerce Inventory Crisis Agent
 emoji: 🛒
-colorFrom: orange
+colorFrom: red
 colorTo: red
 sdk: gradio
 sdk_version: 5.9.1
