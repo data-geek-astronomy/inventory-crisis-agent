@@ -45,27 +45,16 @@ Built with **n8n** for workflow automation and **GPT-4o-mini** for intelligent c
 
 ```mermaid
 flowchart TD
-    A[⏰ Schedule Trigger\nEvery 1 Hour] --> B[🛒 Fetch Inventory\nShopify / WooCommerce API]
-    B --> C[📊 Fetch Ad Spend\nGoogle Ads / Meta Ads API]
-    C --> D[🧠 AI Crisis Scoring\nGPT-4o-mini per SKU]
-    D --> E{🔀 IF Node\nCrisis Level?}
+    A[Schedule Trigger - Every 1 Hour] --> B[Fetch Inventory - Shopify API]
+    B --> C[Detect Crisis - Code Node]
+    C --> D{Crisis Detected?}
 
-    E -- CRITICAL / HIGH --> F[📋 Generate Purchase Order\nAI-drafted PO details]
-    E -- CRITICAL / HIGH --> G[📧 Email Supplier\nGmail / SMTP Node]
-    E -- CRITICAL / HIGH / MEDIUM --> H[# Slack Alert\n#inventory-ops channel]
-    E -- OK --> I[📝 Log to Google Sheets\nNo action needed]
+    D -- YES --> E[AI Agent - Generate PO and Alerts]
+    E --> F[Post Slack Alert]
+    F --> G[Email Purchase Order to Supplier]
+    G --> H[Email Waitlist Customers]
 
-    F --> G
-    G --> J{📬 Stock Replenished?}
-    J -- Yes --> K[✉️ Email Waitlist Customers\nPersonalized restock notification]
-    J -- No --> L[⏳ Wait for Next Cycle]
-
-    style A fill:rgba(251,146,60,0.3),stroke:#fb923c,color:#fff
-    style D fill:rgba(99,102,241,0.3),stroke:#6366f1,color:#fff
-    style E fill:rgba(234,179,8,0.3),stroke:#eab308,color:#fff
-    style F fill:rgba(239,68,68,0.3),stroke:#ef4444,color:#fff
-    style H fill:rgba(74,144,226,0.3),stroke:#4a90e2,color:#fff
-    style K fill:rgba(168,85,247,0.3),stroke:#a855f7,color:#fff
+    D -- NO --> I[Log All Clear]
 ```
 
 ---
